@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arkaprava Sain — PhD Candidate, IIT Kharagpur</title>
+  <meta name="description"
+    content="Academic homepage of Arkaprava Sain, PhD Candidate in Computer Science and Engineering at IIT Kharagpur. Research in Cyber-Physical Systems, Automotive Security, and Real-Time Scheduling.">
+  <meta name="author" content="Arkaprava Sain">
+
+  <!-- Prevent theme flash before stylesheet paints -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (!saved && window.name && window.name.indexOf('theme:') === 0) {
+          saved = window.name.slice(6);
+        }
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand-name" href="index.html">Arkaprava Sain</a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#research-experience" class="nav-link">Research &amp; Experience</a></li>
+          <li><a href="#publications" class="nav-link">Publications</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="posters.html" class="nav-link">Posters &amp; Presentations</a></li>
+          <li><a href="#teaching" class="nav-link">Teaching</a></li>
+          <li><a href="#service" class="nav-link">Service</a></li>
+          <li><a href="assets/cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV</a></li>
+          <li><a href="diary.html" class="nav-link">Arka's Diary</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="Search website" aria-expanded="false"
+          aria-controls="search-overlay" title="Search (Ctrl+K or /)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode"
+          title="Toggle light/dark theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="main-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Search Overlay -->
+  <div class="search-overlay" id="search-overlay" hidden role="dialog" aria-modal="true"
+    aria-labelledby="search-input-label">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <label id="search-input-label" for="search-input" class="sr-only">Search website content</label>
+        <svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="search-input" class="search-input"
+          placeholder="Search publications, research, experience, teaching..." autocomplete="off">
+        <button type="button" class="search-close-btn" id="search-close" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" role="listbox" aria-label="Search results">
+        <p class="search-hint">Type a keyword (e.g., MAARS, EMSOFT, AURIX, LABCAR, NPTEL) to search across this page.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Layout: Left Sidebar | Center Content | Right Latest News -->
+  <div class="page-container page-container-with-news">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Profile information">
+      <div class="sidebar-sticky">
+        <div class="profile-photo-wrap">
+          <img src="assets/profile.jpg" alt="Photograph of Arkaprava Sain" class="profile-photo" width="240"
+            height="240">
+        </div>
+
+        <div class="profile-identity">
+          <h1 class="profile-name">Arkaprava Sain</h1>
+          <p class="profile-role">PhD Candidate</p>
+          <p class="profile-dept">Department of Computer Science and Engineering</p>
+          <p class="profile-inst">Indian Institute of Technology Kharagpur</p>
+          <p class="profile-location">Kharagpur, India</p>
+        </div>
+
+        <!--
+          ============================================================
+          SOCIAL & ACADEMIC PROFILE LINKS
+          Update the href values below when your public URLs are ready.
+          ============================================================
+        -->
+        <ul class="profile-links" aria-label="Contact and academic profiles">
+          <li>
+            <span class="link-label">Email</span>
+            <a href="mailto:iamarkaprava1803@gmail.com">
+              <svg class="profile-link-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              iamarkaprava1803@gmail.com
+            </a>
+          </li>
+          <li>
+            <span class="link-label">Scholar</span>
+            <a href="https://scholar.google.com/citations?user=kmIqK7kAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
+              <svg class="profile-link-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+              Google Scholar
+            </a>
+          </li>
+          <li>
+            <span class="link-label">LinkedIn</span>
+            <a href="https://in.linkedin.com/in/arkapravasain1803" target="_blank" rel="noopener noreferrer">
+              <svg class="profile-link-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <span class="link-label">GitHub</span>
+            <a href="https://github.com/Arka1803" target="_blank" rel="noopener noreferrer">
+              <svg class="profile-link-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path
+                  d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                </path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+              GitHub
+            </a>
+          </li>
+        </ul>
+
+        <div class="cv-action">
+          <a href="assets/cv.pdf" class="cv-button" download="Arkaprava_Sain_CV.pdf" target="_blank"
+            rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download CV (PDF)
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Content Area -->
+    <main class="main-content" id="main-content">
+
+      <!-- About / Introduction -->
+      <section id="about" class="content-section" data-section-title="About">
+        <h2>About</h2>
+        <p>
+          I am a PhD candidate in the Department of Computer Science and Engineering at the Indian Institute of
+          Technology Kharagpur, where I am part of the <a href="https://cse.iitkgp.ac.in/resgrp/hiprc/" target="_blank"
+            rel="noopener noreferrer">High Performance Real-Time Computing Lab (HiPRC)</a> and work under the
+          supervision of <a href="https://cse.iitkgp.ac.in/~soumya/" target="_blank" rel="noopener noreferrer">Prof.
+            Soumyajit Dey</a>.
+        </p>
+        <p>
+          My research focuses on the security, safety, and reliability of Cyber-Physical Systems (CPS), particularly
+          automotive and real-time embedded systems. My research interests include security-aware scheduling, CPU–GPU
+          co-scheduling, mixed-criticality systems, probabilistic timing analysis, and resilient control execution
+          mechanisms against timing and data-falsification attacks.
+        </p>
+        <div class="quick-links-inline">
+          <a href="projects.html">Explore Research Projects &rarr;</a>
+          <a href="posters.html">Posters &amp; Presentations &rarr;</a>
+          <a href="diary.html">Arka's Diary &rarr;</a>
+        </div>
+      </section>
+
+      <!-- Merged Research Interests & Research Experience -->
+      <section id="research-experience" class="content-section" data-section-title="Research & Experience">
+        <h2>Research &amp; Experience</h2>
+
+        <h3 class="subsection-heading">Research Interests</h3>
+        <ul class="interest-list">
+          <li>Cyber-Physical Systems (CPS)</li>
+          <li>Automotive Systems</li>
+          <li>Real-Time Scheduling</li>
+          <li>CPU–GPU Co-scheduling and Co-design</li>
+          <li>Mixed-Criticality Systems</li>
+          <li>Probabilistic Timing Analysis</li>
+          <li>Formal Safety Guarantees</li>
+          <li>Schedule-Based Attacks</li>
+          <li>Data-Falsification Attacks</li>
+          <li>Resilient Control Execution</li>
+        </ul>
+
+        <h3 class="subsection-heading">Academic &amp; Industry Experience</h3>
+        <div class="entry-list">
+          <article class="entry" id="exp-phd">
+            <div class="entry-header">
+              <div>
+                <h4 class="entry-title">PhD Research Scholar</h4>
+                <p class="entry-org">Department of Computer Science and Engineering, IIT Kharagpur</p>
+              </div>
+              <span class="entry-date">January 2022 – Present</span>
+            </div>
+            <p class="entry-meta">Advisor: <a href="https://cse.iitkgp.ac.in/~soumya/" target="_blank"
+                rel="noopener noreferrer">Prof. Soumyajit Dey</a> &middot; <a
+                href="https://cse.iitkgp.ac.in/resgrp/hiprc/" target="_blank" rel="noopener noreferrer">HiPRC Lab</a>
+            </p>
+            <ul class="entry-bullets">
+              <li>Developing CPU–GPU co-scheduling and resource management policies for dependent DNN-control workloads,
+                incorporating probabilistic execution-time analysis, runtime timing prediction, and deadline-aware
+                scheduling for automotive applications.</li>
+              <li>Designing attack-aware scheduling algorithms, timing side-channel defenses, and resilient control
+                execution mechanisms to detect and mitigate stealthy data-falsification and schedule-based attacks in
+                safety-critical cyber-physical systems.</li>
+              <li>Evaluating security-aware multi-rate randomized scheduling algorithms and resilient control execution
+                strategies using automotive benchmarks and Hardware-in-the-Loop (HiL) testbeds.</li>
+            </ul>
+          </article>
+
+          <article class="entry" id="exp-jrf">
+            <div class="entry-header">
+              <div>
+                <h4 class="entry-title">Junior Research Fellow</h4>
+                <p class="entry-org">Department of Computer Science and Engineering, IIT Kharagpur</p>
+              </div>
+              <span class="entry-date">2021 – 2024</span>
+            </div>
+            <p class="entry-meta">Project: Secured Hardware and Automotive Systems (DSY)</p>
+            <ul class="entry-bullets">
+              <li>Investigated application- and network-level vulnerabilities in automotive Cyber-Physical Systems and
+                developed detection and mitigation frameworks on industrial testbeds.</li>
+            </ul>
+          </article>
+
+          <article class="entry" id="exp-highradius">
+            <div class="entry-header">
+              <div>
+                <h4 class="entry-title">Product Development Intern</h4>
+                <p class="entry-org">HighRadius Corporation</p>
+              </div>
+              <span class="entry-date">April 2020 – June 2020</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>Built and deployed an AI-enabled fintech B2B cloud application, contributing to requirement analysis,
+                UX/UI design, data and machine learning modeling, and backend engineering.</li>
+            </ul>
+          </article>
+
+          <article class="entry" id="exp-chegg">
+            <div class="entry-header">
+              <div>
+                <h4 class="entry-title">Subject Matter Expert – Electrical Engineering</h4>
+                <p class="entry-org">Chegg India</p>
+              </div>
+              <span class="entry-date">2018 – 2021</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Publications with Dedicated Inline Search -->
+      <section id="publications" class="content-section" data-section-title="Publications">
+        <div class="section-heading-row">
+          <h2>Publications</h2>
+          <span class="pub-count" id="pub-count" aria-live="polite">5 entries</span>
+        </div>
+
+        <div class="pub-search-bar">
+          <label for="pub-search-input" class="sr-only">Filter publications</label>
+          <svg class="pub-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="pub-search-input" class="pub-search-input"
+            placeholder="Filter publications by title, author, conference, or year..." autocomplete="off">
+          <button type="button" id="pub-search-clear" class="pub-search-clear" hidden>Clear</button>
+        </div>
+
+        <p class="pub-search-empty" id="pub-search-empty" hidden>No publications match your search query.</p>
+
+        <div class="pub-group" id="pub-group-peer">
+          <h3 class="subsection-heading">Peer-Reviewed Publications</h3>
+          <ol class="pub-list">
+            <li class="pub-item" id="pub-emsoft-2026">
+              <div class="pub-title">Job-Level Delay Injection for Mitigating Schedule-Based Attacks in Real-Time
+                Systems</div>
+              <div class="pub-authors"><strong>Arkaprava Sain</strong>, Sunandan Adhikary, Soumyajit Dey.</div>
+              <div class="pub-venue">ACM SIGBED International Conference on Embedded Software (EMSOFT), 2026.</div>
+              <!-- Optional links: uncomment and add actual URLs when available
+              <div class="pub-links">
+                <a href="URL_TO_PDF" target="_blank" rel="noopener noreferrer">PDF</a>
+                <a href="URL_TO_DOI" target="_blank" rel="noopener noreferrer">DOI</a>
+                <a href="URL_TO_CODE" target="_blank" rel="noopener noreferrer">Code</a>
+              </div>
+              -->
+            </li>
+
+            <li class="pub-item" id="pub-iccps-2025">
+              <div class="pub-title">MAARS: Multi-Rate Attack-Aware Randomized Scheduling for Securing Real-Time Systems
+              </div>
+              <div class="pub-authors"><strong>Arkaprava Sain</strong>, Sunandan Adhikary, Ipsita Koley, Soumyajit Dey.
+              </div>
+              <div class="pub-venue">ACM/IEEE 16th International Conference on Cyber-Physical Systems (ICCPS), 2025.
+              </div>
+              <!-- Optional links: uncomment and add actual URLs when available
+              <div class="pub-links">
+                <a href="URL_TO_PDF" target="_blank" rel="noopener noreferrer">PDF</a>
+                <a href="URL_TO_DOI" target="_blank" rel="noopener noreferrer">DOI</a>
+                <a href="URL_TO_CODE" target="_blank" rel="noopener noreferrer">Code</a>
+              </div>
+              -->
+            </li>
+
+            <li class="pub-item" id="pub-rtas-2023">
+              <div class="pub-title">Work-in-Progress: Securing Safety-Critical Control Tasks with Attack-Aware
+                Multi-Rate Scheduling</div>
+              <div class="pub-authors"><strong>Arkaprava Sain</strong>, Suraj Singh, Sunandan Adhikary, Ipsita Koley,
+                Soumyajit Dey.</div>
+              <div class="pub-venue">IEEE 29th Real-Time and Embedded Technology and Applications Symposium (RTAS),
+                2023.</div>
+              <!-- Optional links: uncomment and add actual URLs when available
+              <div class="pub-links">
+                <a href="URL_TO_PDF" target="_blank" rel="noopener noreferrer">PDF</a>
+                <a href="URL_TO_DOI" target="_blank" rel="noopener noreferrer">DOI</a>
+              </div>
+              -->
+            </li>
+
+            <li class="pub-item" id="pub-iccps-2023">
+              <div class="pub-title">Design and Deployment of Resilient Control Execution Patterns: A Prediction,
+                Mitigation Approach</div>
+              <div class="pub-authors">Ipsita Koley, Sunandan Adhikary, <strong>Arkaprava Sain</strong>, Soumyajit Dey.
+              </div>
+              <div class="pub-venue">ACM/IEEE 14th International Conference on Cyber-Physical Systems (ICCPS), 2023.
+              </div>
+              <!-- Optional links: uncomment and add actual URLs when available
+              <div class="pub-links">
+                <a href="URL_TO_PDF" target="_blank" rel="noopener noreferrer">PDF</a>
+                <a href="URL_TO_DOI" target="_blank" rel="noopener noreferrer">DOI</a>
+              </div>
+              -->
+            </li>
+          </ol>
+        </div>
+
+        <div class="pub-group" id="pub-group-prep">
+          <h3 class="subsection-heading">Manuscripts in Preparation</h3>
+          <ol class="pub-list pub-list-prep">
+            <li class="pub-item" id="pub-prep-1">
+              <div class="pub-title">To Delay or Not To: Optimizing Control Task Execution Against Schedule-Based
+                Attacks</div>
+              <div class="pub-authors"><strong>Arkaprava Sain</strong>, Sunandan Adhikary, Soumyajit Dey.</div>
+              <div class="pub-venue">Manuscript in preparation.</div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Teaching and Mentoring -->
+      <section id="teaching" class="content-section" data-section-title="Teaching & Mentoring">
+        <h2>Teaching and Mentoring</h2>
+
+        <h3 class="subsection-heading">Teaching Assistantship</h3>
+        <ul class="aligned-list">
+          <li>
+            <span class="aligned-label">Foundations in Cyber-Physical Systems, NPTEL</span>
+            <span class="aligned-date">2023, 2024, 2025, 2026</span>
+          </li>
+          <li>
+            <span class="aligned-label">Switching Circuits Laboratory</span>
+            <span class="aligned-date">Spring 2025</span>
+          </li>
+          <li>
+            <span class="aligned-label">Formal Language and Automata Theory</span>
+            <span class="aligned-date">Spring 2023, 2024, 2025</span>
+          </li>
+          <li>
+            <span class="aligned-label">Programming and Data Structures Laboratory</span>
+            <span class="aligned-date">Autumn 2022, 2023, 2026</span>
+          </li>
+        </ul>
+
+        <h3 class="subsection-heading">Mentoring</h3>
+        <ul class="plain-list">
+          <li><strong>Internship:</strong> Anubhab Dasgupta (IIT Kharagpur), Aindree Chatterjee (Jadavpur University),
+            Rahul Biswas (KIIT University).</li>
+          <li><strong>M.Tech Project:</strong> Harsh Jain, CSE, IIT Kharagpur.</li>
+          <li><strong>B.Tech Projects:</strong> Shivam Kumar Pandey, IE, IIT Kharagpur; Shravani Khot, ME, IIT
+            Kharagpur.</li>
+        </ul>
+      </section>
+
+      <!-- Professional Service, Awards & Technical Background (no separate nav tabs for Awards/Skills) -->
+      <section id="service" class="content-section" data-section-title="Service & Background">
+        <h2>Professional Service &amp; Background</h2>
+
+        <h3 class="subsection-heading">Peer Review Service</h3>
+        <ul class="plain-list">
+          <li><strong>Journal Reviewer:</strong> IEEE Transactions on Computers; IEEE Embedded Systems Letters.</li>
+          <li><strong>Conference Reviewer:</strong> ICCPS 2025, 2026; RTSS 2023, 2024; RTAS 2024; EuroMicro DSD 2024,
+            2025.</li>
+        </ul>
+
+        <h3 class="subsection-heading">Awards, Fellowships &amp; Invited Talks</h3>
+        <ul class="plain-list">
+          <li>AI4ICPS CHANAKYA PhD Fellowship, IIT Kharagpur.</li>
+          <li>GATE Qualified — 91.1 percentile.</li>
+          <li>Tutorial on Automotive Security, Faculty Development Program at NIT Rourkela on Hardware Security
+            (HaSEC24).</li>
+          <li>Invited Poster Presentation: Automotive Security, IPG Automotive Bangalore, India, Research Scholars' Day,
+            IIT Kharagpur.</li>
+          <li>Paper Presentation at CyPhySS 2023, organized by AI4ICPS, IIT Kharagpur.</li>
+        </ul>
+
+        <h3 class="subsection-heading">Relevant Coursework</h3>
+        <ul class="compact-list">
+          <li>High-Performance Computer Architecture</li>
+          <li>Foundations of Algorithm Design and Machine Learning</li>
+          <li>Artificial Intelligence for Cyber-Physical Systems</li>
+          <li>Computational Foundations of Cyber-Physical Systems</li>
+          <li>Statistical Methods</li>
+          <li>English for Technical Writing</li>
+        </ul>
+
+        <h3 class="subsection-heading">Technical Skills</h3>
+        <dl class="skills-list">
+          <div class="skills-row">
+            <dt>Programming Languages</dt>
+            <dd>C, Embedded C, C++, Python</dd>
+          </div>
+          <div class="skills-row">
+            <dt>Embedded Development</dt>
+            <dd>RTOS, POSIX, AURIX Development Studio, Xilinx, ATmega16, Arduino UNO, ESP8266, Raspberry Pi, NVIDIA
+              Jetson Nano/Xavier/AGX Orin</dd>
+          </div>
+          <div class="skills-row">
+            <dt>Simulation &amp; Control Tools</dt>
+            <dd>MATLAB, Simulink, IPG CarMaker, ETAS LABCAR, ETAS COSYM, Kvaser CAN Tools, CAN DBC Editor, LabVIEW,
+              PSpice</dd>
+          </div>
+          <div class="skills-row">
+            <dt>Engineering Tools &amp; OS</dt>
+            <dd>Docker, Git, LaTeX, Visual Studio &middot; Linux, Windows</dd>
+          </div>
+        </dl>
+      </section>
+
+      <footer class="site-footer">
+        <p>&copy; <span id="current-year"></span> Arkaprava Sain &middot; Department of Computer Science and
+          Engineering, IIT Kharagpur</p>
+      </footer>
+    </main>
+
+    <!-- Right-Side Animated Latest News Tab/Panel -->
+    <aside class="news-rail" aria-label="Latest News">
+      <div class="news-sticky">
+        <div class="news-header">
+          <span class="news-live-dot" aria-hidden="true"></span>
+          <h2 class="news-heading">Latest News</h2>
+        </div>
+
+        <ul class="news-list">
+          <li class="news-item">
+            <span class="news-date">2026</span>
+            <p class="news-text">
+              Paper accepted at <strong>ACM SIGBED EMSOFT 2026</strong>: <em>Job-Level Delay Injection for Mitigating
+                Schedule-Based Attacks in Real-Time Systems</em>.
+            </p>
+          </li>
+          <li class="news-item">
+            <span class="news-date">2026</span>
+            <p class="news-text">
+              Serving as Teaching Assistant for <em>Foundations in Cyber-Physical Systems</em> (NPTEL) and
+              <em>Programming &amp; Data Structures Lab</em>.
+            </p>
+          </li>
+          <li class="news-item">
+            <span class="news-date">2025</span>
+            <p class="news-text">
+              Presented <strong>MAARS</strong> at <strong>ACM/IEEE ICCPS 2025</strong> (UC Irvine, California, USA). <a
+                href="diary.html#trip-uci-2025">Read trip notes &rarr;</a>
+            </p>
+          </li>
+          <li class="news-item">
+            <span class="news-date">2025</span>
+            <p class="news-text">
+              Serving on the review committee for <strong>ICCPS 2025, 2026</strong> and <strong>EuroMicro DSD 2024,
+                2025</strong>.
+            </p>
+          </li>
+          <li class="news-item">
+            <span class="news-date">2024</span>
+            <p class="news-text">
+              Delivered a tutorial on <em>Automotive Security</em> at FDP <strong>HaSEC24</strong>, NIT Rourkela.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arka's Diary — Arkaprava Sain</title>
+  <meta name="description"
+    content="Conference travel notes, poster session photos, and short vlogs by Arkaprava Sain, including trips to Barcelona and UC Irvine, California, USA (2025).">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (!saved && window.name && window.name.indexOf('theme:') === 0) {
+          saved = window.name.slice(6);
+        }
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand-name" href="index.html">Arkaprava Sain</a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html#about" class="nav-link">About</a></li>
+          <li><a href="index.html#research-experience" class="nav-link">Research &amp; Experience</a></li>
+          <li><a href="index.html#publications" class="nav-link">Publications</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="posters.html" class="nav-link">Posters &amp; Presentations</a></li>
+          <li><a href="index.html#teaching" class="nav-link">Teaching</a></li>
+          <li><a href="index.html#service" class="nav-link">Service</a></li>
+          <li><a href="assets/cv.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">CV</a></li>
+          <li><a href="diary.html" class="nav-link active">Arka's Diary</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="search-toggle" aria-label="Search diary" aria-expanded="false"
+          aria-controls="search-overlay" title="Search (Ctrl+K or /)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode"
+          title="Toggle light/dark theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="main-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Search Overlay -->
+  <div class="search-overlay" id="search-overlay" hidden role="dialog" aria-modal="true"
+    aria-labelledby="search-input-label">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <label id="search-input-label" for="search-input" class="sr-only">Search diary entries</label>
+        <svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="search-input" class="search-input" placeholder="Search trips, conferences, vlogs..."
+          autocomplete="off">
+        <button type="button" class="search-close-btn" id="search-close" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" role="listbox" aria-label="Search results">
+        <p class="search-hint">Type a keyword (e.g., Barcelona, UCI, California, vlog) to search diary entries.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Media Lightbox Modal -->
+  <div class="media-modal" id="media-modal" hidden role="dialog" aria-modal="true" aria-labelledby="media-modal-title">
+    <div class="media-modal-dialog">
+      <div class="media-modal-header">
+        <div>
+          <span class="media-modal-kicker" id="media-modal-kicker">Diary Media</span>
+          <h2 class="media-modal-title" id="media-modal-title">Title</h2>
+        </div>
+        <button type="button" class="media-modal-close" id="media-modal-close"
+          aria-label="Close media preview">&times;</button>
+      </div>
+      <div class="media-modal-body" id="media-modal-body"></div>
+      <p class="media-modal-caption" id="media-modal-caption"></p>
+    </div>
+  </div>
+
+  <div class="page-container">
+    <aside class="sidebar" aria-label="Profile information">
+      <div class="sidebar-sticky">
+        <div class="profile-photo-wrap">
+          <img src="assets/profile.jpg" alt="Photograph of Arkaprava Sain" class="profile-photo" width="240"
+            height="240">
+        </div>
+        <div class="profile-identity">
+          <p class="profile-name">Arkaprava Sain</p>
+          <p class="profile-role">PhD Candidate</p>
+          <p class="profile-dept">Department of Computer Science and Engineering</p>
+          <p class="profile-inst">Indian Institute of Technology Kharagpur</p>
+          <p class="profile-location">Kharagpur, India</p>
+        </div>
+        <ul class="profile-links" aria-label="Contact and academic profiles">
+          <li>
+            <span class="link-label">Email</span>
+            <a href="mailto:iamarkaprava1803@gmail.com">
+              <svg class="profile-link-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              iamarkaprava1803@gmail.com
+            </a>
+          </li>
+          <li>
+            <span class="link-label">Scholar</span>
+            <a href="https://scholar.google.com/citations?user=PLACEHOLDER" target="_blank" rel="noopener noreferrer">
+              <svg class="profile-link-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+              Google Scholar
+            </a>
+          </li>
+          <li>
+            <span class="link-label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/PLACEHOLDER" target="_blank" rel="noopener noreferrer">
+              <svg class="profile-link-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <span class="link-label">GitHub</span>
+            <a href="https://github.com/PLACEHOLDER" target="_blank" rel="noopener noreferrer">
+              <svg class="profile-link-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path
+                  d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                </path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+              GitHub
+            </a>
+          </li>
+        </ul>
+        <div class="cv-action">
+          <a href="assets/cv.pdf" class="cv-button" download="Arkaprava_Sain_CV.pdf" target="_blank"
+            rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download CV (PDF)
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main-content">
+      <section class="content-section" id="diary-intro" data-section-title="Arka's Diary">
+        <div class="page-intro">
+          <h1>Arka's Diary</h1>
+          <p>
+            Travel notes, places explored, and memories from trips.
+          </p>
+          <div class="quick-links-inline" aria-label="Jump to trip">
+            <a href="#trip-barcelona">Barcelona, Spain</a>
+            <a href="#trip-uci-2025">Irvine, California</a>
+            <!-- <a href="#trip-bangalore-ipg">Bangalore</a> -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Trip Entries -->
+      <section class="content-section" id="diary-trips" data-section-title="Travel Journal">
+        <h2>Travel Journal</h2>
+
+        <div class="diary-timeline">
+
+          <!-- Barcelona Trip -->
+          <article class="entry diary-entry" id="trip-barcelona">
+            <span class="diary-kicker">Europe &middot; October 2026</span>
+            <div class="entry-header">
+              <div>
+                <h3 class="entry-title">Barcelona, Spain</h3>
+                <p class="entry-org">Barcelona, Montserrat &amp; Badalona, Catalonia, Spain</p>
+              </div>
+              <span class="entry-date">2026</span>
+            </div>
+            <div class="diary-prose-scroll" tabindex="0" aria-label="Barcelona travel story">
+              <p>
+                Visiting Barcelona alongside Sunandan da and my advisor, Prof. Soumyajit Dey, turned into one of the
+                most memorable trips of my PhD journey. Having great company made every long walk, late dinner, and
+                detour across Catalonia twice as fun.
+              </p>
+              <p>
+                Getting around was effortless thanks to Barcelona's public transit system. The Barcelona Metro, commuter
+                trains, and buses are remarkably punctual, clean, and well-connected, whether hopping between
+                neighborhoods on the TMB lines, riding out along the coast to <strong>Badalona</strong>, or taking the
+                train up toward the mountains. In Badalona, the quieter boardwalk and wide beachfront offered a
+                refreshing, laid-back contrast to the bustle of central Barcelona.
+              </p>
+              <p>
+                In the heart of the city, wandering through <strong>Old Barcelona (Barri G&ograve;tic)</strong> felt
+                like stepping back centuries, narrow stone alleys opening suddenly into lively plazas, hidden cafes, and
+                Gothic facades. From there, we walked down to <strong>Barceloneta Beach</strong> to catch the
+                Mediterranean breeze and watch the waves along the shoreline.
+              </p>
+              <p>
+                Of course, no visit to Barcelona is complete without Antoni Gaud&iacute;'s landmarks. Standing beneath
+                the soaring, forest-like columns of the <strong>Sagrada Fam&iacute;lia</strong> was breathtaking, and
+                strolling along Passeig de Gr&agrave;cia to see <strong>Casa Mil&agrave; (La Pedrera)</strong> and
+                <strong>Casa Batll&oacute;</strong>, with their undulating stone waves, colorful mosaic facades, and
+                whimsical rooftops, showed how deeply art and architecture define the city's character.
+              </p>
+              <p>
+                One of the absolute highlights was watching the <strong>sunset at Montju&iuml;c</strong>. Rising above
+                the harbor, Montju&iuml;c carries centuries of history, from its 17th-century hilltop fortress
+                (Montju&iuml;c Castle) that once guarded the city and port, to the grand avenues built for the 1929
+                International Exposition and later the 1992 Summer Olympics. Watching the sky turn amber over the city
+                skyline and the Mediterranean from those historic slopes was unforgettable.
+              </p>
+              <p>
+                We also took a day trip out to <strong>Montserrat</strong>, the dramatic serrated mountain range
+                northwest of Barcelona. Riding up into the jagged rock formations and visiting the centuries-old
+                Benedictine abbey perched high in the cliffs, surrounded by sweeping mountain views, was the perfect
+                finale to an incredible trip.
+              </p>
+            </div>
+            <div class="album-slider" aria-label="Barcelona photo album">
+              <div class="album-controls">
+                <button type="button" class="album-nav-btn album-prev"
+                  aria-label="Previous Barcelona photo">&lsaquo;</button>
+                <span class="album-counter" aria-live="polite">1 / 22</span>
+                <button type="button" class="album-nav-btn album-next"
+                  aria-label="Next Barcelona photo">&rsaquo;</button>
+              </div>
+              <div class="album-viewport">
+                <div class="album-track">
+                  <div class="album-slide"><img src="assets/diary/barcelona/1.jpg" alt="Barcelona trip photo 1"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        1</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/2.jpg" alt="Barcelona trip photo 2"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        2</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/3.jpg" alt="Barcelona trip photo 3"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        3</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/4.jpg" alt="Barcelona trip photo 4"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        4</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/5.jpg" alt="Barcelona trip photo 5"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        5</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/6.jpg" alt="Barcelona trip photo 6"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        6</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/7.jpg" alt="Barcelona trip photo 7"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        7</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/8.jpg" alt="Barcelona trip photo 8"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        8</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/9.jpg" alt="Barcelona trip photo 9"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        9</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/10.jpg" alt="Barcelona trip photo 10"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        10</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/11.jpg" alt="Barcelona trip photo 11"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        11</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/12.jpg" alt="Barcelona trip photo 12"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        12</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/13.jpg" alt="Barcelona trip photo 13"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        13</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/14.jpg" alt="Barcelona trip photo 14"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        14</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/15.jpg" alt="Barcelona trip photo 15"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        15</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/16.jpg" alt="Barcelona trip photo 16"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        16</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/17.jpg" alt="Barcelona trip photo 17"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        17</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/18.jpg" alt="Barcelona trip photo 18"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        18</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/19.jpg" alt="Barcelona trip photo 19"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        19</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/20.jpg" alt="Barcelona trip photo 20"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        20</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/21.jpg" alt="Barcelona trip photo 21"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        21</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/barcelona/22.jpg" alt="Barcelona trip photo 22"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">Barcelona &middot; Photo
+                        22</span><span class="album-slide-loc">Catalonia &middot; 2026</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="album-dots" aria-label="Barcelona album navigation"></div>
+            </div>
+          </article>
+
+          <!-- USA 2025 California UCI Trip -->
+          <article class="entry diary-entry" id="trip-uci-2025">
+            <span class="diary-kicker">United States &middot; May 2025</span>
+            <div class="entry-header">
+              <div>
+                <h3 class="entry-title">Irvine, California, USA — UC Irvine (UCI)</h3>
+                <p class="entry-org">Irvine &amp; Southern California, USA</p>
+              </div>
+              <span class="entry-date">May 2025</span>
+            </div>
+            <div class="diary-prose-scroll" tabindex="0" aria-label="California travel story">
+              <p>
+                Visiting Southern California in May 2025 for CPS-IoT Week at the <strong>University of California,
+                  Irvine (UCI)</strong> was an unforgettable experience. The UCI campus is built around the lush,
+                circular greenery of Aldrich Park, and walking between sessions past the quiet <strong>campus
+                  library</strong> and the neighboring <strong>academic departments</strong>, from Information &amp;
+                Computer Sciences to Engineering gave me a wonderful feel for everyday university life there.
+              </p>
+              <p>
+                The city of <strong>Irvine</strong> itself felt calm, sunlit, and welcoming, with wide tree-lined
+                avenues, bike paths, and clear blue skies that made every morning walk across town refreshing.
+              </p>
+              <p>
+                One of the standout evenings of the trip was heading out to <strong>Newport Beach</strong>. Watching the
+                golden <strong>sunset</strong> dip into the Pacific Ocean, followed by the <strong>conference dinner
+                  aboard a harbor cruise</strong>, was truly special, great food, sea breeze on the deck, and lively
+                conversations with fellow attendees as the harbor lights came alive.
+              </p>
+              <p>
+                Before wrapping up the California trip, I also made a visit up to <strong>Hollywood</strong> in Los
+                Angeles. Walking along the <strong>Hollywood Walk of Fame</strong>, standing outside the historic
+                <strong>TCL Chinese Theatre</strong> with its famous forecourt handprints, and spotting the iconic
+                <strong>Hollywood Sign</strong> perched up in the hills brought a classic bit of cinema history to life.
+              </p>
+            </div>
+            <div class="album-slider" aria-label="UC Irvine May 2025 photo album">
+              <div class="album-controls">
+                <button type="button" class="album-nav-btn album-prev"
+                  aria-label="Previous California photo">&lsaquo;</button>
+                <span class="album-counter" aria-live="polite">1 / 29</span>
+                <button type="button" class="album-nav-btn album-next"
+                  aria-label="Next California photo">&rsaquo;</button>
+              </div>
+              <div class="album-viewport">
+                <div class="album-track">
+                  <div class="album-slide"><img src="assets/diary/uci-2025/1.jpg" alt="California trip photo 1"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        1</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/2.jpg" alt="California trip photo 2"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        2</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/3.jpg" alt="California trip photo 3"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        3</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/4.jpg" alt="California trip photo 4"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        4</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/5.jpg" alt="California trip photo 5"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        5</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/6.jpg" alt="California trip photo 6"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        6</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/7.jpg" alt="California trip photo 7"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        7</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/8.jpg" alt="California trip photo 8"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        8</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/9.jpg" alt="California trip photo 9"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        9</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/10.jpg" alt="California trip photo 10"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        10</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/11.jpg" alt="California trip photo 11"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        11</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/12.jpg" alt="California trip photo 12"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        12</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/13.jpg" alt="California trip photo 13"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        13</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/14.jpg" alt="California trip photo 14"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        14</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/15.jpg" alt="California trip photo 15"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        15</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/16.jpg" alt="California trip photo 16"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        16</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/17.jpg" alt="California trip photo 17"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        17</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/18.jpg" alt="California trip photo 18"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        18</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/19.jpg" alt="California trip photo 19"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        19</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/20.jpg" alt="California trip photo 20"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        20</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/21.jpg" alt="California trip photo 21"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        21</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/22.jpg" alt="California trip photo 22"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        22</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/23.jpg" alt="California trip photo 23"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        23</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/24.jpg" alt="California trip photo 24"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        24</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/25.jpg" alt="California trip photo 25"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        25</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/26.jpg" alt="California trip photo 26"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        26</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/27.jpg" alt="California trip photo 27"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        27</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/28.jpg" alt="California trip photo 28"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        28</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                  <div class="album-slide"><img src="assets/diary/uci-2025/29.jpg" alt="California trip photo 29"
+                      loading="lazy">
+                    <div class="album-slide-caption"><span class="album-slide-title">California &middot; Photo
+                        29</span><span class="album-slide-loc">Irvine, CA &middot; May 2025</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="album-dots" aria-label="California album navigation"></div>
+            </div>
+          </article>
+
+          <!-- Bangalore IPG Automotive India Event (commented out for now)
+          <article class="entry diary-entry" id="trip-bangalore-ipg">
+            <span class="diary-kicker">India &middot; Bengaluru</span>
+            <div class="entry-header">
+              <div>
+                <h3 class="entry-title">Bangalore, India — IPG Automotive India Event</h3>
+                <p class="entry-org">Bengaluru, Karnataka, India</p>
+              </div>
+              <span class="entry-date">Bangalore</span>
+            </div>
+            <p class="diary-prose">
+              Visited Bengaluru for the IPG Automotive India event. Beyond the event itself, it was a great chance to catch up with friends, enjoy Bangalore's pleasant weather and filter coffee, and spend a couple of lively days exploring the city.
+            </p>
+            <div class="album-slider" aria-label="Bangalore IPG Automotive event photo album">
+              <div class="album-controls">
+                <button type="button" class="album-nav-btn album-prev" aria-label="Previous Bangalore photo">&lsaquo;</button>
+                <span class="album-counter" aria-live="polite">1 / 2</span>
+                <button type="button" class="album-nav-btn album-next" aria-label="Next Bangalore photo">&rsaquo;</button>
+              </div>
+              <div class="album-viewport">
+                <div class="album-track">
+                  <div class="album-slide">
+                    <div class="album-slide-fallback diary-cover-india">
+                      <strong>IPG Automotive India Event</strong>
+                      <span>Bengaluru</span>
+                    </div>
+                    <img src="assets/diary/bangalore-ipg/1.jpg" alt="IPG Automotive India event photo 1" loading="lazy" onerror="this.style.display='none'">
+                    <div class="album-slide-caption">
+                      <span class="album-slide-title">IPG Automotive India Event</span>
+                      <span class="album-slide-loc">Bangalore, India</span>
+                    </div>
+                  </div>
+                  <div class="album-slide">
+                    <div class="album-slide-fallback diary-cover-india">
+                      <strong>Bengaluru City</strong>
+                      <span>Travel Snapshots</span>
+                    </div>
+                    <img src="assets/diary/bangalore-ipg/2.jpg" alt="Bengaluru trip photo 2" loading="lazy" onerror="this.style.display='none'">
+                    <div class="album-slide-caption">
+                      <span class="album-slide-title">Around Bengaluru</span>
+                      <span class="album-slide-loc">Bangalore, India</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="album-dots" aria-label="Bangalore album navigation"></div>
+            </div>
+          </article>
+          -->
+
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>&copy; <span id="current-year"></span> Arkaprava Sain &middot; Department of Computer Science and
+          Engineering, IIT Kharagpur</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
